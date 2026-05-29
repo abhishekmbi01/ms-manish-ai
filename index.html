@@ -1,0 +1,202 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Manish AI Assistant</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f2f5f9;
+padding:20px;
+}
+
+.chat-container{
+max-width:600px;
+margin:auto;
+background:#fff;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+overflow:hidden;
+}
+
+.header{
+background:#0066ff;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+#chat{
+height:450px;
+overflow-y:auto;
+padding:15px;
+}
+
+.user{
+background:#0066ff;
+color:white;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+text-align:right;
+}
+
+.bot{
+background:#f1f1f1;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+}
+
+.input-box{
+display:flex;
+padding:10px;
+border-top:1px solid #ddd;
+}
+
+input{
+flex:1;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+padding:12px;
+background:#0066ff;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-left:5px;
+}
+
+.whatsapp{
+display:block;
+text-align:center;
+background:#25D366;
+color:white;
+text-decoration:none;
+padding:12px;
+margin:10px;
+border-radius:8px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+<h2>🤖 MS Manish AI Assistant</h2>
+</div>
+
+<div id="chat">
+<div class="bot">
+🙏 Namaste! Main MS Manish AI Assistant hoon. Main Admission, Scholarship, Result, CTET, SSC, Railway aur anya Online Services se judi jankari dene me aapki sahayata kar sakta hoon.
+</div>
+</div>
+
+<div class="input-box">
+<input type="text" id="msg" placeholder="Apna prashn likhiye...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<a class="whatsapp"
+href="https://wa.me/919229288090"
+target="_blank">
+📱 WhatsApp Chat
+</a>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let msg=document.getElementById("msg").value.trim();
+
+if(msg==="") return;
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML += `<div class="user">${msg}</div>`;
+
+let m=msg.toLowerCase();
+
+let reply="📞 Adhik jankari ke liye WhatsApp karein: 9229288090";
+
+if(m.includes("hi") || m.includes("hello") || m.includes("hii") || m.includes("namaste")){
+reply="🙏 Namaste! Main MS Manish AI Assistant hoon. Main aapki kis prakar sahayata kar sakta hoon?";
+}
+
+else if(m.includes("admission") || m.includes("document") || m.includes("documents")){
+reply=`🎓 Admission ke liye aavashyak documents:
+
+✅ Passport Size Photo
+✅ Signature
+✅ Aadhaar Card
+✅ Mobile Number
+✅ Email ID
+✅ 10th/12th Marksheet
+✅ Caste Certificate (yadi lagu ho)
+✅ Income Certificate (yadi lagu ho)
+✅ Residence Certificate (yadi lagu ho)
+
+💰 Fee course aur university ke anusar hoti hai.
+
+📞 Sampark: 9229288090`;
+}
+
+else if(m.includes("fee") || m.includes("fees") || m.includes("paisa")){
+reply="💰 Fee course aur university ke anusar alag-alag hoti hai. Kripya sampark karein: 9229288090";
+}
+
+else if(m.includes("ctet") || m.includes("tet") || m.includes("stet")){
+reply="📚 CTET / TET / STET form fill-up service uplabdh hai. Documents aur latest jankari ke liye sampark karein: 9229288090";
+}
+
+else if(m.includes("ssc")){
+reply="📢 SSC CGL, CHSL, MTS, GD ke form fill-up ki suvidha uplabdh hai. Sampark: 9229288090";
+}
+
+else if(m.includes("railway") || m.includes("rrb")){
+reply="🚆 Railway RRB NTPC, Group D aur anya forms ki seva uplabdh hai. Sampark: 9229288090";
+}
+
+else if(m.includes("scholarship")){
+reply="🎓 Scholarship ke liye Aadhaar Card, Bank Passbook, Marksheet, Income, Caste aur Residence Certificate ki aavashyakta ho sakti hai.";
+}
+
+else if(m.includes("result")){
+reply="📊 Result check karwane ke liye Roll Number bhejein.";
+}
+
+else if(m.includes("admit")){
+reply="📄 Admit Card download karwane ke liye Registration Number bhejein.";
+}
+
+else if(m.includes("contact") || m.includes("mobile") || m.includes("number")){
+reply=`📞 Mobile: 9229288090
+
+📍 Panchavati Chowk, Hospital Road,
+Rajnagar, Madhubani`;
+}
+
+chat.innerHTML += `<div class="bot">${reply}</div>`;
+
+document.getElementById("msg").value="";
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
+```
